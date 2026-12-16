@@ -168,3 +168,51 @@ Applies to Arabic now and to Hebrew, Persian and Urdu later. The target guide, s
 - Alignment and mirroring as planned; nothing in the game world mirrored.
 - Wrap: no word split, no line starting with neutral punctuation.
 - Input: type a name with letters, digits and a Latin word; caret and deletion behave.
+
+## 12. Complex scripts that need shaping (Indic)
+Applies to Hindi now and to the other Indic scripts later (Marathi and Nepali in Devanagari, Bengali, Gujarati, Gurmukhi, Odia, Tamil, Telugu, Kannada, Malayalam, Sinhala); Thai, Khmer and Myanmar share most of it. The target guide, sections 2-4, gives the script's characters, fonts and break rules; this section is the method. Sources: Unicode Standard ch. 12, Microsoft's OpenType script documents, W3C Devanagari layout requirements, UAX #29, Pillow docs (codes in target/hi/notes.md).
+
+### Store logical, shape per run
+- **Translation files hold logical Unicode, NFC.** Never glyph codes and never legacy font-hack text (Kruti Dev and similar store glyphs on ASCII codes in visual order); those are build or draw output only.
+- **One character is not one glyph.** Inside each syllable the shaper reorders (the Devanagari short-i ि is stored after its consonant and drawn before the cluster; reph moves to the end), merges consonants into conjuncts and half forms, and places marks above and below. The unit is the **run**: a stretch of one font, size, style and script, usually a word or a line.
+- **Never draw per code point, per byte or per element of the game's string loop**, and never cut a run inside a syllable (colour codes, slot boundaries, wraps, byte limits). A shaper given half a syllable draws a dotted circle ◌.
+
+### Pick the path the engine allows
+1. **The engine shapes** (GDI/DirectWrite through W APIs, browsers/Electron, Unreal FullShaping, Godot 4's advanced text server, Unity UI Toolkit with the Advanced Text Generator): pass logical text and a font with the script's OpenType tables (`dev2` for Devanagari). Never pass ETO_GLYPH_INDEX or ETO_IGNORELANGUAGE. Check that the engine's own letter spacing is zero.
+2. **The engine draws glyph by glyph** (DOS, bitmap fonts, atlas engines such as TextMeshPro): hook at the string level, not at the glyph level.
+   - **Bitmap per run**: shape the run (DirectWrite, Uniscribe ScriptShape/ScriptPlace, or HarfBuzz + FreeType), rasterize it once and let the game blit it as one sprite or as a row of fake fixed-width cells. Return the run's real width to the game's width function.
+   - **Glyph-ID codes at build time**: shape every string with HarfBuzz, store the resulting glyph IDs as private codes frozen in codes.json, and build the atlas from those glyphs with the shaper's x/y offsets (marks have zero advance). This suits static text; typed names still need runtime shaping.
+   - **Images** for titles and short fixed labels.
+3. **Mixed lines**: shape the Indic runs and let the game draw Latin and digits itself; split runs only at script boundaries and spaces.
+
+### Wrap by cluster, measure shaped
+- Break at spaces (plus the target guide's rules), never inside a syllable. UAX #29 extended grapheme clusters keep Devanagari conjuncts together only from Unicode 15.1 (GB9c); older break iterators split them, so a space-only rule is safer.
+- Width is the shaped advance of the run, not the sum of per-character widths: conjuncts are narrower, marks and reph add nothing.
+- Wrap first, then shape each line; or shape and cache words and add space advances.
+- Byte or code-point limits (`%.20s`, fixed name fields, `%c`) cut syllables: truncate at cluster boundaries and test the longest strings.
+
+### Metrics and effects
+- Take line height from the font's ascent and descent: Indic fonts are much taller than a game's Latin font, and clip rectangles tuned for Latin cut marks above and below. Raise line spacing and fix dependent layout (section 8, EoB1).
+- No tracking, outline padding or shadow per glyph: they break the Devanagari and Bengali headline (section 7). Apply outline and shadow to the whole run bitmap.
+- Align the run's baseline with the game's baseline; the Devanagari headline sits near Latin cap height.
+
+### Caches keyed by run
+- Key on the final string after slots are filled, font, pixel size, style or colour, and wrap width. Evict by LRU.
+- Text that changes every frame (timers, HP, counters): shape the static part once and draw digits with the game's own font, or cache digit runs separately.
+- Keep caches per GL/D3D context and rebuild after device reset (section 4, KOTOR).
+
+### Image tools must shape too
+- Pillow lays text out with basic layout unless Raqm is available; basic layout draws Devanagari unshaped (ि after the consonant, visible viramas) without any error. Check `PIL.features.check_feature("raqm")` and fail the build when it is false. Pillow wheels bundle libraqm but load FriBiDi at runtime (`fribidi.dll` on the DLL path on Windows) (PIL).
+- Without Raqm: shape with HarfBuzz through uharfbuzz (Apache-2.0) and draw the glyph IDs at the shaper's positions with FreeType (freetype-py, BSD), or render with DirectWrite on Windows.
+- Compare every rendered image with the target guide's test strings at full size.
+
+### Typed input
+- Keep the buffer logical; re-shape the whole field on every keystroke. One key in a Devanagari layout can send several code points; read WM_CHAR / IME text, not scan codes.
+- The caret moves by cluster; Backspace removes the last code point (a vowel sign before its consonant).
+- Typed answers the game compares: compare NFC text with nukta, nasal-sign and ZWJ/ZWNJ variants folded, or accept the source-language answer too.
+
+### Test checks (add to drawn.txt comparison)
+- No dotted circles; ि drawn before its cluster; conjuncts and reph formed; no stray visible virama.
+- Headline continuous; marks above and below not clipped; lines do not overlap.
+- Wrap only at spaces; no danda at a line start.
+- Input: type a name with a conjunct and a vowel sign; caret and deletion behave.

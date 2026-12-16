@@ -68,7 +68,7 @@ Arabic separates the proper name of God in Islam and Christianity (الله) fro
 - **Fictional deities**: إله / إلهة / آلهة / الآلهة, ربّة for a goddess where natural. Never الله for a fictional deity.
 - **No Islamic formulae for fictional faiths**: الحمد لله، إن شاء الله، سبحان الله، بسم الله، لا إله إلا الله، ما شاء الله، اللهم، والله as an oath. "Thank the gods" → شكرًا للآلهة; "By the gods" → أقسم بالآلهة; "gods willing" → إن شاءت الآلهة.
 - **Real-world God**: when the source means the God of a real Abrahamic faith (modern or historical Earth), الله is right; Arab Christians and Arabic Bibles use it (WPALLAH, NAV). "Oh my God" → يا إلهي (Arabic Bibles render "my God" إلهي, NAV). A fictional single god → الإله or its name.
-- **Islamic ritual words stay out of fictional rites**: no صلاة (ritual prayer), وضوء، مسجد، قبلة، حج، إمام، قرآن، سورة، نبي، رسول. Use دعاء، تضرّع، ابتهال، معبد، مزار، هيكل، كاهن / كاهنة, the faith's own "كتاب مقدّس", عرّاف، نبوءة (section 7).
+- **Islamic ritual words stay out of fictional rites**: no صلاة (ritual prayer), وضوء، مسجد، قبلة (qibla; the same letters mean "kiss", so do not lint it), حج، إمام، قرآن، سورة، نبي، رسول. Use دعاء، تضرّع، ابتهال، معبد، مزار، هيكل، كاهن / كاهنة, the faith's own "كتاب مقدّس", عرّاف، نبوءة (section 7).
 - **Do not insert Islamic phrases** to make fantasy NPCs sound local.
 - **Real Islamic content** (Quran text, the call to prayer) is the most sensitive material: Kakuto Chojin was withdrawn and LittleBigPlanet recalled over Quranic text in audio (WPKC, WPLBP). Translate accurately what the source says and name it in the notice.
 
@@ -140,7 +140,7 @@ Arabic separates the proper name of God in Islam and Christianity (الله) fro
 (%\w|\{\w+\})\s+[ء-ي]+   number + noun: plural category
 (%\w|\{\w+\})\s+(قُ?تل|انضم|غادر|مات|وجد)\b   masculine verb after a slot
 \bالله\b|اللهم|إن ?شاء ?الله|الحمد ?لله|سبحان ?الله|بسم ?الله|لا إله إلا الله|ما ?شاء ?الله|\bوالله\b   Islamic name/formulae
-\b[وفبل]?(ال)?(صلاة|صلوات|وضوء|مسجد|مساجد|قبلة|حج|إمام|قرآن|سورة|نبي|أنبياء|رسول|رسل)\b   Islamic ritual words
+\b[وفبل]?(ال)?(صلاة|صلوات|وضوء|مسجد|مساجد|حج|إمام|قرآن|سورة|نبي|أنبياء|رسول|رسل)\b   Islamic ritual words
 ```
 The last two are errors when the chunk is tagged fictional-faith or the glossary marks the game's religions as fictional; elsewhere they become `Note:` lines.
 
