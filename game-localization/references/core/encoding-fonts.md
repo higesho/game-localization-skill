@@ -119,3 +119,52 @@ Games built for Chinese, Japanese or Korean carry assumptions that break alphabe
 - **Replace break-anywhere wrapping** with space-based wrapping measured in pixels; CJK wraps split words mid-letter.
 - **Replace cell-count × width math** (fixed full- or half-width cells) with a real width function using per-glyph advances; proportional Latin text otherwise gaps or overlaps.
 - **Reuse freed glyph areas**: CJK pages no longer needed can hold Latin, accented and proportional glyphs.
+
+## 11. Right-to-left scripts and contextual shaping
+Applies to Arabic now and to Hebrew, Persian and Urdu later. The target guide, sections 2-4, gives the script's letters, forms, fonts and digits; this section is the method. Sources: Unicode Standard ch. 9, UAX #9, W3C alreq (codes in target/ar/notes.md).
+
+### Store logical, render visual
+- **Translation files hold logical text**: characters in reading order, base letters, NFC. Never shaped presentation forms (FB50-FDFF, FE70-FEFF) and never reversed strings; those are build or draw output only.
+- **Shaping** picks each letter's form (isolated, initial, medial, final) from its neighbours and forms mandatory ligatures (lam-alef). **Bidi** (UAX #9) orders runs: RTL letters right to left, digits and Latin left to right inside them.
+
+### Pick the path the engine allows
+1. **The engine shapes and runs bidi** (GDI/DirectWrite via W APIs, browsers/Electron, Unreal FullShaping, Godot 4, Unity UI Toolkit with the Advanced Text Generator): pass logical UTF-16/UTF-8, set RTL direction and right alignment, done. Never pass flags that disable language processing (ETO_IGNORELANGUAGE, ETO_GLYPH_INDEX).
+2. **A plugin can be added** (Unity TextMeshPro: RTLTMPro, MIT): use it at draw time from logical text.
+3. **The engine draws glyph by glyph, left to right**: pre-shape. At build time (or in the hook) convert logical text to presentation forms (FriBidi with ARAB_PRES|ARAB_LIGA, python-arabic-reshaper + python-bidi; keep LGPL code out of shipped DLLs), then reorder per line. The font needs the presentation-form glyphs (or custom codes for them, frozen in codes.json).
+
+### Wrap, then reverse
+1. Resolve bidi levels per paragraph (base RTL).
+2. Shape words; measure **shaped** widths.
+3. Wrap in **logical** order at spaces (never inside a word).
+4. Per line, reorder (UAX #9 L1-L4): reverse RTL runs, keep LTR runs (digits, Latin names) in their order, mirror brackets ( ) [ ] < > « » at RTL level, keep combining marks after their base (reverse clusters, not code points).
+5. Draw at x = right edge − line width.
+- Never reverse a whole paragraph and let the engine wrap it: the first line ends at the bottom and on the wrong side. If the engine wraps by itself, pre-break lines and pass them one by one, or disable its wrap.
+- Byte-counting wraps and `%c` cuts split multi-byte letters (sections 3, 8).
+
+### Runs of digits and Latin
+- Digits stay LTR and follow the target's digit choice (target guide, section 1). Do not reverse them with the letters.
+- Neutral characters at run ends (. , ! ? : ( )) take the direction of their neighbours and can land on the wrong side of a Latin name or a placeholder. Test lines that end in a slot; where the engine runs UAX #9, isolate slots with FSI…PDI or anchor with RLM / ALM; with pre-shaping, decide the order yourself.
+- Number formats with direction marks (CLDR percent and currency patterns include LRM/RLM/ALM) need the marks drawn as zero width or removed after reordering.
+
+### Alignment and mirroring
+- Right-align RTL paragraphs, lists, dialogue choices and tooltips. Centred text stays centred.
+- Mirror layout only where the engine supports it and the screen is a reading layout: menus, option rows, back/forward arrows, progress bars that show reading progress.
+- Do not mirror the game world: maps, sprites, compass directions, clocks, media controls, keyboard-relative hints (left/right keys), charts with numeric axes, logos. Godot mirrors UI only for this reason.
+- When the layout cannot mirror, right-align the text inside the existing boxes and keep icons where they are.
+
+### Typed input (names, answers)
+- Keep the input buffer logical; re-shape and re-order the whole field on every keystroke. Caret and insertion sit at the left end of RTL text; Backspace deletes the last logical character (which may be a mark).
+- Accept WM_CHAR / SDL text input; scan-code games never see RTL letters (section 3). If input cannot be fixed, keep names in Latin and say so on the page.
+- Typed answers the game compares: compare normalized logical text (fold letter variants, strip marks and kashida), or accept the source-language answer too.
+
+### Glyph supply
+- Count forms, not letters: Arabic needs 125 letter and lam-alef forms plus marks; a two-shape model (isolated/final, initial/medial, CP864 style) roughly halves it for small fonts.
+- Joining sides touch the cell edge at one baseline height; advance = ink width; the engine must add no letter spacing, outline or shadow gap between letters (section 7).
+- Leave vertical room for dots and marks above and below (sections 4, 7).
+
+### Test checks (add to drawn.txt comparison)
+- Shaping: no isolated letters inside words, correct ligatures, marks on the right base.
+- Order: words read right to left, digits and Latin left to right, line order top to bottom, brackets facing inward.
+- Alignment and mirroring as planned; nothing in the game world mirrored.
+- Wrap: no word split, no line starting with neutral punctuation.
+- Input: type a name with letters, digits and a Latin word; caret and deletion behave.

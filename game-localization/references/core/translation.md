@@ -120,3 +120,6 @@ The game builds sentences from fragments: "%s hits %s for %d damage", "You found
 
 ## Pitfalls in template and list detection
 - **Strip placeholder tokens before checking whether source text remains.** `$day`, `=name=`, `*x*` were counted as Latin letters, so correctly translated templates were discarded as "source remained" (CoQ). For Latin-script targets this check needs a source-word list, not a script test.
+
+## Religious vocabulary in the target culture
+When the target culture has a majority religion, keep that religion's proper vocabulary (the name of its God, its prayers, rituals, clergy, scripture and set phrases) out of fictional faiths unless the source means that religion. Use the language's generic words for gods, temples, priests and prayer instead, and do not add the majority religion's phrases to make characters sound local. Translate the content itself faithfully, without cuts or softening, and put a short neutral content notice (fictional gods and worship, demons, magic, alcohol, gambling as applicable) in the readme and on the download page. Each target guide, section 5, records its own rules and term pairs (target/ar: "Religion and fictional faiths").

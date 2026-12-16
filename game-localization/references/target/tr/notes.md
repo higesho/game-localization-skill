@@ -107,6 +107,7 @@ Reference works: TDK Yazım Kılavuzu and Güncel Türkçe Sözlük (sozluk.gov.
 - actual ≠ aktüel (topical; actual = gerçek), apartment ≠ apartman (building; flat = daire), petrol (UK) ≠ petrol (crude oil; benzin), market ≠ market (shop) (WV). eventually ≠ eventüel (sonunda) (Lemon Academy list, secondary).
 
 ## Not yet confirmed
+- Religion rules (guide 5): tanrı/tanrılar for fictional gods and Aman Tanrım for "Oh my God" are working practice; no source checked here states the convention in Turkish game localizations.
 - Which address form major official PC releases use in menus (sen vs siz).
 - Can vs Sağlık frequency in official releases.
 - Turkish dubbing usage of "Majesteleri", "Lordum", "Leydim".

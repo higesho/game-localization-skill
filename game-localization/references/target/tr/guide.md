@@ -68,6 +68,7 @@ Address is marked in every verb and possessive (gidiyorsun, kılıcın / gidiyor
 - **Do not flatten**: characters keep their gender; when English he/she carries who-did-what, use the name or adam/kadın, not an ambiguous o; do not invent gender for singular they.
 - **Kinship**: aunt teyze/hala/yenge, older brother abi/ağabey, sibling kardeş (NF-TR); record in the sheet.
 - **Colloquial speech** fits the character's age and tone; over-literal dialogue was the main fault of Uncharted 4's subtitles (U4). Match profanity strength (NF-TR). Gamer anglicisms ("level atladım") only in casual character speech.
+- **Religion and fictional faiths** (core/translation.md, "Religious vocabulary in the target culture"; *unverified* working practice): fictional deities are tanrı / tanrıça / tanrılar ("Thank the gods" → Tanrılara şükür; "By the gods" → Tanrılar adına), never Allah; no Islamic set phrases for fictional faiths (inşallah, maşallah, Allah'a şükür, bismillah, vallahi, Allah aşkına); keep namaz, abdest, cami, mescit, kıble, hac, imam, Kuran, sure, peygamber out of fictional rites (dua, ibadet, tapınak, mabet, sunak, rahip / rahibe, kâhin instead). A real-world monotheistic God can be Allah or Tanrı as the setting suggests; "Oh my God" → Aman Tanrım. Content stays uncut; add a content notice (section 10).
 
 ## 6. Runtime-assembled text
 Suffixes attach to the inserted word: "Send to %s" → Rodrigo'ya / Elly'ye (MS-TR). Never leave a fixed suffix on a variable.
@@ -140,6 +141,7 @@ Suffixes attach to the inserted word: "Send to %s" → Rodrigo'ya / Elly'ye (MS-
 \bhala\b                                               hâlâ "still"? check the English
 \b[A-ZÇĞİÖŞÜ]*I[A-ZÇĞİÖŞÜ]*\b                          all caps with I: compare glossary (i → İ)
 \b(the|and|you|of|with|your)\b                         leftover English
+\bAllah|inşallah|maşallah|bismillah|vallahi|\b(namaz|abdest|cami|mescit|kıble|imam|Kuran|peygamber)   Islamic name, phrases, ritual words (errors in fictional-faith text)
 ```
 Also: glossary name + suffix without apostrophe (Ankaraya), common noun with one (kılıç'a); suffix vowel vs the name's harmony tag; menu mixing Seç and Seçin; variant counts (Can/Sağlık, Tecrübe/Deneyim, abbreviations); low share of ı ş ğ per 1,000 letters; mid-sentence Title Case; abla, kraliçe, leydim vs sheet gender.
 
@@ -156,6 +158,7 @@ Also: glossary name + suffix without apostrophe (Ankaraya), common noun with one
 - **Turkish locale**: run unpatched and patched once (or .NET/Java/Unity culture tr-TR); if unpatched also fails ("items.dat" → "İTEMS.DAT"), the patch is not the cause.
 
 ## 10. Release checklist additions
+- [ ] Religion rules (section 5) applied; a neutral content notice (fictional gods and worship, demons, magic, alcohol, gambling as applicable) in the readme and on the download page.
 - [ ] Every font and size has all 12 letters (plus â î û, “ ” ’ if used); small fonts too; ı is a real glyph; no clipped marks.
 - [ ] All-caps uses Turkish pairs; the game's case conversion is patched or bypassed.
 - [ ] Hotkeys unique per menu, no Turkish letters, none on I; pressed with the Turkish Q layout (and F where scan codes are read).

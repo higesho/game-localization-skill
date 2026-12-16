@@ -1,6 +1,6 @@
 ---
 name: game-localization
-description: Build, test and release translation patches for PC games between any two of 13 languages (English, Japanese, Portuguese, Korean, Traditional and Simplified Chinese, German, French, Italian, Russian, Spanish, Polish, Turkish). Covers DOS/DOSBox, native Windows and newer engines (Unity, Unreal, Infinity EE, Electron...): engine identification, injection methods, encodings and fonts, line breaking and text expansion, grammar of runtime-assembled text, LLM translation with glossaries and character sheets, bilingual review, test harnesses, pre-release checks and player bug reports. Use for any request to translate or localize a game, make or fix a translation patch, or re-release one, e.g. "translate this game into X", "fan translation", "日本語化", "日本語化パッチ", "한국어 패치", "한글화", "汉化", "漢化", "русификация", "spolszczenie", "Türkçe yama", "tradução de jogo", "traducción de juegos", "traduction de jeu", "Übersetzung", "traduzione".
+description: Build, test and release translation patches for PC games between any two of 14 languages (English, Japanese, Portuguese, Korean, Traditional and Simplified Chinese, German, French, Italian, Russian, Spanish, Polish, Turkish, Arabic). Covers DOS/DOSBox, native Windows and newer engines (Unity, Unreal, Infinity EE, Electron...): engine identification, injection methods, encodings and fonts, right-to-left shaping, line breaking and text expansion, grammar of runtime-assembled text, LLM translation with glossaries and character sheets, bilingual review, test harnesses, pre-release checks and player bug reports. Use for any request to translate or localize a game, make or fix a translation patch, or re-release one, e.g. "translate this game into X", "fan translation", "日本語化", "日本語化パッチ", "한국어 패치", "한글화", "汉化", "漢化", "русификация", "spolszczenie", "Türkçe yama", "تعريب الألعاب", "ترجمة الألعاب", "tradução de jogo", "traducción de juegos", "traduction de jeu", "Übersetzung", "traduzione".
 ---
 
 # Game Localization Patch Skill
@@ -34,6 +34,7 @@ The cases cited in parentheses (game titles) all come from patches that translat
 | es | Spanish (es-ES, es-419) | source/es.md | target/es/ |
 | pl | Polish | source/pl.md | target/pl/ |
 | tr | Turkish | source/tr.md | target/tr/ |
+| ar | Arabic (MSA) | source/ar.md | target/ar/ |
 
 Where core says "the target guide, section N", it means the numbered section of `target/<tgt>/guide.md` (1 Scope and variants, 2 Encoding, 3 Fonts, 4 Layout, 5 Register and voice, 6 Runtime-assembled text, 7 Terms and conventions, 8 Review lints, 9 Drawn-text checks, 10 Release additions).
 
@@ -44,7 +45,7 @@ Where core says "the target guide, section N", it means the numbered section of 
 4. **Do not translate strings the game compares or parses**: command words, keywords, resource IDs, strings used to build file names, save-folder names, cheat codes. Translate them only at draw time (core/translation.md, "Strings that must not be translated").
 5. **Keep every menu hotkey working.** Keys stay unique per menu and typeable on the target keyboard (target guide, section 7). Before release, press every key of every menu in the real game and take character creation to the end.
 6. **Never print riddle answers outright.** Use multiple choice with misleading candidates and an "enter it yourself" option. Manual-lookup copy protection is the opposite: show the answer. If the retail build accepts any answer, do nothing; check the comparison code first.
-7. **Write the target language the way its culture actually writes it.** Real usage in games, platform UIs, books and player communities of that culture comes first. Corporate style guides (Microsoft, Netflix...) are house style, not the culture; use them where they match real usage or for software-like UI. Do not flatten text into neutral wording or adopt inclusive-language forms as a default. Characters keep the gender and voice the original gives them; give per-gender strings where the target needs them (player gender, agreement). Unknown gender is recorded as unknown, not neutralized by default.
+7. **Write the target language the way its culture actually writes it.** Real usage in games, platform UIs, books and player communities of that culture comes first. Corporate style guides (Microsoft, Netflix...) are house style, not the culture; use them where they match real usage or for software-like UI. Do not flatten text into neutral wording or adopt inclusive-language forms as a default. Characters keep the gender and voice the original gives them; give per-gender strings where the target needs them (player gender, agreement). Unknown gender is recorded as unknown, not neutralized by default. Keep the target culture's own religious vocabulary (the name of its God, its rituals and set phrases) out of fictional faiths, translate such content faithfully and add a content notice (core/translation.md, "Religious vocabulary in the target culture"; target guide, section 5).
 8. **Choose the variant deliberately** where the target has several. Keep variant columns in the glossary, never mix variants or registers in one text, and state the variant in the readme.
 9. **Treat text expansion and line breaking as first-class problems.** Give translators per-string limits, log overflow automatically, and prefer relocating strings over truncating them (core/encoding-fonts.md, 8-9).
 10. **Review meaning before release.** Compare the translation with the source sentence by sentence, character sheet and glossary first (core/review.md). Format checks alone find no meaning errors.
@@ -69,7 +70,7 @@ Read only what the current stage needs.
 | 0 Languages | source/<src>.md, target/<tgt>/guide.md, target/<tgt>/notes.md |
 | 0-1 Investigation, versions, engine identification | [core/investigation.md](references/core/investigation.md) |
 | 2 Injection method | [core/injection.md](references/core/injection.md) |
-| 3 Encoding, fonts, line breaking, expansion | [core/encoding-fonts.md](references/core/encoding-fonts.md) + target guide 2-4 |
+| 3 Encoding, fonts, line breaking, expansion, RTL | [core/encoding-fonts.md](references/core/encoding-fonts.md) + target guide 2-4 |
 | 4 Translation pipeline, runtime-assembled text | [core/translation.md](references/core/translation.md) + target guide 5-7 + source notes |
 | 4b Bilingual review | [core/review.md](references/core/review.md) + target guide 8 |
 | 5 Test harness | [core/testing.md](references/core/testing.md) + target guide 9 |
@@ -93,7 +94,7 @@ Read only what the current stage needs.
 ### 2-3. Choosing the method
 1. Consider methods in this order: override without a DLL; file replacement through a proxy DLL; replacement at load time; replacement at draw time (translation looked up by a hash of the source text).
 2. Choose the encoding from what the text path and fonts can carry, avoiding the game's control codes (core/encoding-fonts.md; the target guide, section 2, gives the usual choice). Freeze any custom mapping in a file.
-3. Plan glyphs, wrap rules and expansion from the target guide, sections 3-4.
+3. Plan glyphs, wrap rules and expansion from the target guide, sections 3-4. Right-to-left targets (Arabic) also need shaping and wrap-then-reverse (core/encoding-fonts.md, 11).
 
 ### 4. Translation
 1. extract (with per-string length limits and context)
