@@ -11,7 +11,7 @@ Procedures, decisions and pitfalls for turning a PC game from one language into 
 - **source notes** (`references/source/<src>.md`): what the source language does and does not mark, how its games store text, and how translators misread it.
 - **target guide** (`references/target/<tgt>/guide.md` + `notes.md`): what the target language needs: character set, fonts, layout and line breaking, register, grammar around placeholders, terms, lints, release items.
 
-The cases cited in parentheses (game titles) all come from patches that translated about 100 English PC games into Japanese. The engine lessons carry over to every pair; the language lessons were moved into target/ja.
+The cases cited in parentheses (game titles) all come from patches that translated about 250 English PC games into Japanese. The engine lessons carry over to every pair; the language lessons were moved into target/ja.
 
 ## Step 0: identify the languages
 1. Identify the **source** language (the language of the text you will extract, not necessarily the game's original) and the **target** language and variant (e.g. pt-BR or pt-PT, es-ES or es-419).
@@ -111,6 +111,7 @@ Read only what the current stage needs.
 For a series, share the term sheet across titles.
 
 ### 5. Testing
+- **Acceptance evidence**: 0 untranslated strings, 0 format-check errors, 0 mismatches between the drawn-text log and the translation, 100% of the lines read in the bilingual review, and source/target pictures of the main screens side by side. For anything left over, write the count and the reason.
 - Build the test version with a unique window title, input via shared memory, and a drawn-text log (drawn.txt).
 - Capture the screen from the back buffer or the SDL surface.
 - Read drawn text at full size and compare it with the translation (target guide, section 9).

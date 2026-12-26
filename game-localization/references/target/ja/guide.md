@@ -1,6 +1,6 @@
 # Japanese as the target language
 
-What changes when the target is Japanese. Distilled from patches for about 100 English PC games (titles in parentheses). Sourced facts and their codes are in [notes.md](notes.md). There is one variant: standard modern Japanese.
+What changes when the target is Japanese. Distilled from patches for about 250 English PC games (titles in parentheses). Sourced facts and their codes are in [notes.md](notes.md). There is one variant: standard modern Japanese.
 
 ## 1. Scope and variants
 - Tag `ja` / `ja-JP`; Windows LANGID 0x0411 (VERSIONINFO language); Steam API language `japanese`; UE3 folder `JPN`; Infinity EE folder `ja_JP`.

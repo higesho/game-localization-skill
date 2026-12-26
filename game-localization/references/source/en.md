@@ -1,6 +1,6 @@
 # English as the source language
 
-Notes for translating a game **from English** into other languages. Facts marked with a code come from the sources listed at the end; unmarked items are working practice (most from localizing about 100 English PC games into Japanese) and should be checked per title.
+Notes for translating a game **from English** into other languages. Facts marked with a code come from the sources listed at the end; unmarked items are working practice (most from localizing about 250 English PC games into Japanese) and should be checked per title.
 
 ## Finding and extracting text
 - **Encodings by era**

@@ -4,7 +4,7 @@ This repository holds one Claude skill (`SKILL.md` plus reference files) for bui
 
 English · 日本語 · 简体中文 · 繁體中文 · 한국어 · Deutsch · Français · Español · Português · Italiano · Русский · Polski · Türkçe · العربية · हिन्दी
 
-The skill collects the techniques, decisions and pitfalls from localizing about 100 English PC games into Japanese, from DOS/DOSBox titles to native Windows games and newer engines (Unity, Unreal, Infinity Engine EE, Electron and others). It is organized in three parts:
+The skill collects the techniques, decisions and pitfalls from localizing about 250 English PC games into Japanese, from DOS/DOSBox titles to native Windows games and newer engines (Unity, Unreal, Infinity Engine EE, Electron and others). It is organized in three parts:
 
 - **core**: what does not depend on the languages. This covers investigation, injection, encodings and fonts in general, the translation pipeline, bilingual review, testing, and release.
 - **source**: one note per language on that language as the *source*. Each note covers how to find and extract its text, what it leaves unmarked, what it marks that other languages lose, layout assumptions, and common LLM misreadings.

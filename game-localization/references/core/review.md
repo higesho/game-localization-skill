@@ -104,3 +104,16 @@ Three kinds. Each job is 1,000-2,000 lines (about 400 units).
 - Fixes that conform to common words in an automatically built bilingual table (ordinary capitalized words like Great, Around, A rope). Build such tables only from words in the target's loanword or name form, or from phrases of two or more words that are all capitalized.
 - Fixes that conform to words on which bilingual tables disagree (Freehold rendered as a transliteration vs. Yd Freehold rendered as "Yd free domain"). Count which is dominant in the current translation, pick one, and unify with manual.json (Caves of Qud).
 - Fixes where the reviewer's target text is unnatural, or that flatten a character's gendered or period voice into neutral wording. For relationships the source doesn't specify (older/younger sibling, formal/informal you), pick one, record it in the sheet, and rewrite the sentence by hand.
+
+## Making sure the review is complete and lands in the right rows
+- **Write the reading range as numbers in the request.** "Read to the end" is not enough: 3 of 44 reviewers stopped after about 500 of 1,650 lines and reported the job as done (Queen's Wish). Count the lines first and write, for example: `The file has 1782 lines: read it with offsets 1, 251, 501, ... (limit 250 each) until line 1782 and review every unit; stopping early is not acceptable.`
+- **Require the last line number read in the reply**, and compare it and the number of tool calls with the file length. If it falls short, run the job again from the start.
+- **Check that fixes did not shift to a neighbouring row.** After applying, compare each new text with the old text of the rows within 4 lines; high similarity to a neighbour means a shift. This was found in released patches (Geneforge 2 and 3). Tell reviewers to look for it as well.
+- **Characters whose lines need a different voice get their own job.** Body jobs fix only part of a broken or dialect voice. Collect all lines of that character and review them together (Jagged Alliance).
+- **Review what was added later.** For DLC or a new version, extract the pairs that were not in the earlier review and review only those (Caves of Qud).
+- **Search term variants from the game's own name lists**, lower-case item names included. Capitalized words alone miss many. Run a separate term job for the units that contain variants, and tell reviewers which words are also used in a general sense.
+- **If following the term table gives an unnatural sentence, suspect the table.**
+- **Placeholders that the game fills with source text**: rewrite the sentence without them and record it as a manual fix, even if the token check complains.
+- **Do not split sentences at key markers** into choice parts; the pieces end up in other sentences.
+- **Check subtitle fixes against the sound.** A reviewer can be misled by an error in the transcription.
+- **Same name, different person**: a name mentioned in dialogue may be the nickname of someone else (Jagged Alliance 2).

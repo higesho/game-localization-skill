@@ -123,3 +123,16 @@ The game builds sentences from fragments: "%s hits %s for %d damage", "You found
 
 ## Religious vocabulary in the target culture
 When the target culture has a majority religion, keep that religion's proper vocabulary (the name of its God, its prayers, rituals, clergy, scripture and set phrases) out of fictional faiths unless the source means that religion. Use the language's generic words for gods, temples, priests and prayer instead, and do not add the majority religion's phrases to make characters sound local. Translate the content itself faithfully, without cuts or softening, and put a short neutral content notice (fictional gods and worship, demons, magic, alcohol, gambling as applicable) in the readme and on the download page. The same care applies to other sensitive parts of the target culture, such as social hierarchies (caste words for fictional classes) and food taboos (name them in the notice rather than cut them). Each target guide, section 5, records its own rules and term pairs (target/ar and target/hi: "Religion and fictional faiths"; target/tr).
+
+## Names, shared lines and leftovers
+- **Names in scripts must match the translated table.** `drop_item (Name)` found no match and created the last item in the table instead. Translate every script that looks names up, or none (Eschalon).
+- **A lookup without a match can loop forever.** A shop scanned its list until a name was found. If you map translated names back to the source, make sure every name used in scripts has an entry, and report names that map back to two sources (Eschalon: Book III).
+- **Hints that paraphrase an item name can collide with another item.** "The sword of courage" was translated as the name of a different sword. Check the item number in the event data (Might and Magic II).
+- **Glossary entries of one kind overwrite another kind.** A creature got the name of its trophy, and a skill the name of a profession. List every row where the glossary replaced a better translation (Gothic 3).
+- **The same choice text used by several characters** needs either a neutral voice or a key that includes the place of use (Gothic II). For other words with one spelling and two meanings, key by the preceding string (The Quest).
+- **Tokens may expand to whole phrases.** A key token became "press 'z'" or "hold 'z'"; write the rest of the sentence to follow that. Test each token type once (Sniper Elite).
+- **Runtime word order**: mark the slots, then reorder in one function just before drawing ("Slay 8 X", prefix + item + suffix) (Din's Curse, SpellForce 2).
+- **Half-translated lines pass the untranslated check.** Log lines that mix a translated part and a source part (Return to Krondor), and finally read every line that contains only Latin letters; a choice "END" had been missed (ArcaniA).
+- **Lines the original gets wrong.** If a label and its action are swapped in the source, translate what actually happens, and note it (Ten Dates, Geneforge 5).
+- **Know the order of your override files.** Layers applied after the term replacement keep old terms. Run the term check on the merged result, not on the inputs (Return to Krondor, Queen's Wish 2).
+- **Sequels**: reuse by ID + source text first, then by source text alone. For one expansion only about 4,500 lines were left to translate (Gothic 3: Forsaken Gods).
